@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import MotionShell from "@/components/MotionShell";
 import {
   ArrowUpRight,
   Building,
@@ -75,7 +76,8 @@ export default function Home() {
   }, [lookup]);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-hidden">
+      <MotionShell />
       <header className="sticky top-0 z-30 border-b border-[#d4d8d3] bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
           <div className="flex items-baseline gap-2 min-w-0">
@@ -113,8 +115,13 @@ export default function Home() {
             <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087f5b]">
               NYC Rent Stabilization Check
             </div>
-            <h1 className="dk-display text-4xl font-semibold text-[#17201d] sm:text-5xl">
-              Should your apartment be rent-stabilized?
+            <h1 data-reveal-text className="dk-display text-4xl font-semibold text-[#17201d] sm:text-5xl">
+              <span className="line-mask">
+                <span className="reveal-item">Should your apartment</span>
+              </span>
+              <span className="line-mask">
+                <span className="reveal-item">be rent-stabilized?</span>
+              </span>
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-[#58635f]">
               Queries NYC PLUTO property records (year built &amp; residential unit count) and HPD
@@ -141,6 +148,7 @@ export default function Home() {
               <button
                 type="submit"
                 disabled={loading}
+                data-magnetic="0.28"
                 className="shrink-0 rounded-lg bg-[#087f5b] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:opacity-90 disabled:opacity-60"
               >
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Check"}

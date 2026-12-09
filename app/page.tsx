@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Building,
@@ -44,7 +44,7 @@ export default function Home() {
   const [monthlyRent, setMonthlyRent] = useState(3200);
   const abortRef = useRef<AbortController | null>(null);
 
-  async function lookup(addr: string) {
+  const lookup = useCallback(async (addr: string) => {
     const clean = addr.trim();
     if (!clean) return;
     abortRef.current?.abort();
@@ -67,7 +67,12 @@ export default function Home() {
     } finally {
       if (abortRef.current === controller) setLoading(false);
     }
-  }
+  }, []);
+
+  useEffect(() => {
+    const addr = new URLSearchParams(window.location.search).get("address");
+    if (addr) lookup(addr);
+  }, [lookup]);
 
   return (
     <div className="min-h-screen">

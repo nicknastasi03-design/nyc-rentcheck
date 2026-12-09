@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   ArrowUpRight,
   Building,
@@ -41,22 +41,30 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<RentReport | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
 
   async function lookup(addr: string) {
     const clean = addr.trim();
     if (!clean) return;
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
     setQuery(clean);
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`/api/rentcheck?address=${encodeURIComponent(clean)}`);
+      const res = await fetch(`/api/rentcheck?address=${encodeURIComponent(clean)}`, {
+        signal: controller.signal,
+      });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Lookup failed");
       setReport(json as RentReport);
     } catch (e) {
+      if (e instanceof DOMException && e.name === "AbortError") return;
       setError(e instanceof Error ? e.message : "Failed to check address");
     } finally {
-      setLoading(false);
+      if (abortRef.current === controller) setLoading(false);
     }
   }
 
@@ -155,7 +163,11 @@ export default function Home() {
         )}
 
         {report && (
-          <section className="mt-10 rounded-xl border border-[#d4d8d3] bg-white p-6 space-y-6">
+          <section
+            aria-live="polite"
+            aria-busy={loading}
+            className="mt-10 rounded-xl border border-[#d4d8d3] bg-white p-6 space-y-6"
+          >
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#d4d8d3] pb-4">
               <div>
                 <span

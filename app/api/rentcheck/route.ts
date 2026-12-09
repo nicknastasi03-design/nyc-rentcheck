@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
+export const maxDuration = 30;
+
 const PLUTO_URL = "https://data.cityofnewyork.us/resource/64uk-42ks.json";
 const HPD_REG_URL = "https://data.cityofnewyork.us/resource/tesw-yqqr.json";
 
@@ -88,26 +90,29 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    return NextResponse.json({
-      address: feat.properties.label,
-      borough: feat.properties.borough || "NYC",
-      bbl: bbl || null,
-      bin: bin || null,
-      yearBuilt,
-      unitsRes,
-      numFloors,
-      bldgClass,
-      ownerName,
-      hpdRegistered: Boolean(hpd),
-      hpdRegEnd: hpd?.registrationenddate?.slice(0, 10) || null,
-      status,
-      verdict,
-      explanation,
-      feedsOk: {
-        pluto: plutoRes.status === "fulfilled",
-        hpd: hpdRes.status === "fulfilled",
+    return NextResponse.json(
+      {
+        address: feat.properties.label,
+        borough: feat.properties.borough || "NYC",
+        bbl: bbl || null,
+        bin: bin || null,
+        yearBuilt,
+        unitsRes,
+        numFloors,
+        bldgClass,
+        ownerName,
+        hpdRegistered: Boolean(hpd),
+        hpdRegEnd: hpd?.registrationenddate?.slice(0, 10) || null,
+        status,
+        verdict,
+        explanation,
+        feedsOk: {
+          pluto: plutoRes.status === "fulfilled",
+          hpd: hpdRes.status === "fulfilled",
+        },
       },
-    });
+      { headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=7200" } }
+    );
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Lookup failed" },

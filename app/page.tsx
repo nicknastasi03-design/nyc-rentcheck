@@ -41,6 +41,7 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<RentReport | null>(null);
+  const [monthlyRent, setMonthlyRent] = useState(3200);
   const abortRef = useRef<AbortController | null>(null);
 
   async function lookup(addr: string) {
@@ -226,6 +227,42 @@ export default function Home() {
                 Recorded Owner (PLUTO): <span className="font-semibold text-[#17201d]">{report.ownerName}</span>
               </div>
             )}
+
+            {/* Interactive Rent Overcharge Estimator */}
+            <div className="rounded-xl border border-[#d4d8d3] bg-[#f7f5f0] p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#17201d]">
+                  Interactive Overcharge Estimator
+                </span>
+                <span className="font-mono text-sm font-bold text-[#087f5b]">
+                  Your Rent: ${monthlyRent.toLocaleString()}/mo
+                </span>
+              </div>
+              <input
+                type="range"
+                min={1400}
+                max={6500}
+                step={50}
+                value={monthlyRent}
+                onChange={(e) => setMonthlyRent(Number(e.target.value))}
+                aria-label="Current monthly rent"
+                className="w-full accent-[#087f5b]"
+              />
+              <div className="grid gap-2 text-xs sm:grid-cols-2">
+                <div className="rounded-lg border border-[#d4d8d3] bg-white p-3">
+                  <div className="text-[#58635f]">Typical stabilized baseline (~65%)</div>
+                  <div className="mt-0.5 text-base font-bold text-[#17201d]">
+                    ~${Math.round(monthlyRent * 0.65).toLocaleString()}/mo
+                  </div>
+                </div>
+                <div className="rounded-lg border border-[#d4d8d3] bg-white p-3">
+                  <div className="text-[#58635f]">Est. annual overcharge (if stabilized)</div>
+                  <div className="mt-0.5 text-base font-bold text-[#087f5b]">
+                    ~${Math.round(monthlyRent * 0.35 * 12).toLocaleString()}/yr
+                  </div>
+                </div>
+              </div>
+            </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#d4d8d3] pt-4">
               <span className="text-xs text-[#58635f]">

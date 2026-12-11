@@ -50,7 +50,7 @@ export async function GET(request: NextRequest) {
     const [plutoRes, hpdRes] = await Promise.allSettled([
       bbl
         ? fetchJson<Array<Record<string, string>>>(
-            `${PLUTO_URL}?$where=${encodeURIComponent(`bbl='${bbl}'`)}&$limit=1`
+            `${PLUTO_URL}?$where=${encodeURIComponent(`bbl=${Number(bbl)}`)}&$limit=1`
           )
         : Promise.resolve([]),
       bin

@@ -90,6 +90,11 @@ export async function GET(request: NextRequest) {
       }
     }
 
+    const feedsOk = {
+      pluto: plutoRes.status === "fulfilled",
+      hpd: hpdRes.status === "fulfilled",
+    };
+
     return NextResponse.json(
       {
         address: feat.properties.label,
@@ -106,12 +111,16 @@ export async function GET(request: NextRequest) {
         status,
         verdict,
         explanation,
-        feedsOk: {
-          pluto: plutoRes.status === "fulfilled",
-          hpd: hpdRes.status === "fulfilled",
-        },
+        feedsOk,
       },
-      { headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=7200" } }
+      {
+        headers: {
+          "Cache-Control":
+            feedsOk.pluto && feedsOk.hpd
+              ? "public, s-maxage=3600, stale-while-revalidate=7200"
+              : "no-store",
+        },
+      }
     );
   } catch (err) {
     return NextResponse.json(

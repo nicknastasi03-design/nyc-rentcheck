@@ -29,6 +29,7 @@ interface RentReport {
   status: "likely" | "check" | "unlikely";
   verdict: string;
   explanation: string;
+  feedsOk?: { pluto: boolean; hpd: boolean };
 }
 
 const PRESETS = [
@@ -179,6 +180,19 @@ export default function Home() {
           </div>
         )}
 
+        {report && report.feedsOk && (!report.feedsOk.pluto || !report.feedsOk.hpd) && (
+          <div
+            role="status"
+            className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900"
+          >
+            Some city data didn&apos;t load (
+            {[!report.feedsOk.pluto && "PLUTO building data", !report.feedsOk.hpd && "HPD registration"]
+              .filter(Boolean)
+              .join(", ")}
+            ). Try again in a minute.
+          </div>
+        )}
+
         {report && (
           <section
             aria-live="polite"
@@ -201,7 +215,7 @@ export default function Home() {
                   ) : (
                     <HelpCircle className="h-4 w-4" />
                   )}
-                  {report.verdict}
+                  {report.feedsOk?.pluto === false ? "Building data unavailable" : report.verdict}
                 </span>
                 <h2 className="dk-display mt-1.5 text-2xl font-semibold text-[#17201d]">
                   {report.address}
@@ -214,26 +228,30 @@ export default function Home() {
               )}
             </div>
 
-            <p className="text-sm leading-relaxed text-[#58635f]">{report.explanation}</p>
+            {report.feedsOk?.pluto !== false && (
+              <p className="text-sm leading-relaxed text-[#58635f]">{report.explanation}</p>
+            )}
 
             <div className="grid grid-cols-2 divide-y divide-[#d4d8d3] rounded-xl border border-[#d4d8d3] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
               <div className="p-4">
                 <div className="font-mono text-[10px] uppercase tracking-wider text-[#58635f]">Year Built</div>
-                <div className="mt-1 text-xl font-bold tabular-nums">{report.yearBuilt ?? "—"}</div>
+                <div className="mt-1 text-xl font-bold tabular-nums">{report.feedsOk?.pluto === false ? "n/a" : report.yearBuilt ?? "—"}</div>
               </div>
               <div className="p-4">
                 <div className="font-mono text-[10px] uppercase tracking-wider text-[#58635f]">Res. Units</div>
-                <div className="mt-1 text-xl font-bold tabular-nums">{report.unitsRes ?? "—"}</div>
+                <div className="mt-1 text-xl font-bold tabular-nums">{report.feedsOk?.pluto === false ? "n/a" : report.unitsRes ?? "—"}</div>
               </div>
               <div className="p-4">
                 <div className="font-mono text-[10px] uppercase tracking-wider text-[#58635f]">Floors / Class</div>
                 <div className="mt-1 text-xl font-bold tabular-nums">
-                  {report.numFloors ?? "—"} {report.bldgClass ? `(${report.bldgClass})` : ""}
+                  {report.feedsOk?.pluto === false
+                    ? "n/a"
+                    : `${report.numFloors ?? "—"} ${report.bldgClass ? `(${report.bldgClass})` : ""}`}
                 </div>
               </div>
               <div className="p-4">
                 <div className="font-mono text-[10px] uppercase tracking-wider text-[#58635f]">HPD Registered</div>
-                <div className="mt-1 text-xl font-bold">{report.hpdRegistered ? "Yes" : "No"}</div>
+                <div className="mt-1 text-xl font-bold">{report.feedsOk?.hpd === false ? "n/a" : report.hpdRegistered ? "Yes" : "No"}</div>
               </div>
             </div>
 

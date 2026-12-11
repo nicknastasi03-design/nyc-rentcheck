@@ -72,7 +72,9 @@ export default function Home() {
 
   useEffect(() => {
     const addr = new URLSearchParams(window.location.search).get("address");
-    if (addr) lookup(addr);
+    if (!addr) return;
+    const t = setTimeout(() => lookup(addr), 0);
+    return () => clearTimeout(t);
   }, [lookup]);
 
   return (

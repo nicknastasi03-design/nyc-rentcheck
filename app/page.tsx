@@ -1,5 +1,6 @@
 "use client";
 
+import { BASE } from "@/lib/base";
 import { useCallback, useEffect, useRef, useState } from "react";
 import MotionShell from "@/components/MotionShell";
 import {
@@ -56,7 +57,7 @@ export default function Home() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`/api/rentcheck?address=${encodeURIComponent(clean)}`, {
+      const res = await fetch(`${BASE}/api/rentcheck?address=${encodeURIComponent(clean)}`, {
         signal: controller.signal,
       });
       const json = await res.json();

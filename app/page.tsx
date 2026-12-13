@@ -3,6 +3,7 @@
 import { BASE } from "@/lib/base";
 import { useCallback, useEffect, useRef, useState } from "react";
 import MotionShell from "@/components/MotionShell";
+import ToolDrawing from "@/components/ToolDrawing";
 import {
   ArrowUpRight,
   Building,
@@ -11,7 +12,6 @@ import {
   HelpCircle,
   Loader2,
   Search,
-  TrainFront,
 } from "lucide-react";
 
 interface RentReport {
@@ -82,44 +82,14 @@ export default function Home() {
   return (
     <div className="min-h-screen overflow-x-hidden">
       <MotionShell />
-      <header className="sticky top-0 z-30 border-b border-[#d4d8d3] bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
-          <div className="flex items-baseline gap-2 min-w-0">
-            <span className="dk-display text-lg sm:text-xl font-bold text-[#17201d] whitespace-nowrap">RentCheck</span>
-            <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-widest text-[#087f5b]">
-              rent.checkmyblock.me
-            </span>
-          </div>
-
-          <nav className="flex shrink-0 items-center gap-2.5 sm:gap-3 text-xs font-medium text-[#58635f]">
-            <a href="https://www.checkmyblock.me" className="hover:underline">
-              CheckMyBlock
-            </a>
-            <a href="https://landlord.checkmyblock.me" className="hidden sm:inline hover:underline">
-              Landlords
-            </a>
-            <a href="https://park.checkmyblock.me" className="hidden sm:inline hover:underline">
-              Parking
-            </a>
-            <a
-              href="https://nycsubway.app"
-              className="inline-flex items-center gap-1 font-semibold text-[#17201d] hover:underline"
-            >
-              <TrainFront className="h-3.5 w-3.5 text-[#087f5b]" />
-              Subway
-              <ArrowUpRight className="h-3 w-3 opacity-60" />
-            </a>
-          </nav>
-        </div>
-      </header>
-
+      
       <main className="mx-auto max-w-5xl px-4 pb-24 pt-10 sm:px-6 sm:pt-14">
-        <section className="grid gap-8 border-b border-[#d4d8d3] pb-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        <section className="grid gap-8 border-b border-[var(--c-border)] pb-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div className="space-y-3">
-            <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087f5b]">
+            <div className="text-[13px] font-semibold text-[var(--c-accent)]">
               NYC Rent Stabilization Check
             </div>
-            <h1 data-reveal-text className="dk-display text-4xl font-semibold text-[#17201d] sm:text-5xl">
+            <h1 data-reveal-text className="dk-display text-[2.6rem] font-semibold text-[var(--c-ink)] sm:text-5xl">
               <span className="line-mask">
                 <span className="reveal-item">Should your apartment</span>
               </span>
@@ -127,33 +97,35 @@ export default function Home() {
                 <span className="reveal-item">be rent-stabilized?</span>
               </span>
             </h1>
-            <p className="max-w-xl text-base leading-relaxed text-[#58635f]">
+            <p className="max-w-xl text-base leading-relaxed text-[var(--c-muted)]">
               Queries NYC PLUTO property records (year built &amp; residential unit count) and HPD
               registration to flag likely stabilization eligibility.
             </p>
           </div>
 
           <div className="space-y-3">
+            <ToolDrawing className="mb-6 hidden lg:block" />
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 lookup(query);
               }}
-              className="flex items-center gap-2 rounded-xl border border-[#d4d8d3] bg-white p-1.5 shadow-sm"
+              className="nn-field"
             >
-              <Search className="ml-2.5 h-4 w-4 shrink-0 text-[#58635f]" />
+              <Search className="ml-2.5 h-4 w-4 shrink-0 text-[var(--c-muted)]" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Enter NYC street address..."
-                className="w-full bg-transparent py-2 text-sm text-[#17201d] placeholder-[#78827e] outline-none"
+                aria-label="NYC street address"
+                className="w-full bg-transparent py-2 text-sm text-[var(--c-ink)] placeholder-[var(--c-subtle)] outline-none"
               />
               <button
                 type="submit"
                 disabled={loading}
                 data-magnetic="0.28"
-                className="shrink-0 rounded-lg bg-[#087f5b] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:opacity-90 disabled:opacity-60"
+                className="shrink-0 rounded-lg nn-key px-4 py-2 text-[13px] font-semibold text-white hover:opacity-90 disabled:opacity-60"
               >
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Check"}
               </button>
@@ -165,7 +137,7 @@ export default function Home() {
                   key={p}
                   type="button"
                   onClick={() => lookup(p)}
-                  className="rounded-lg border border-[#d4d8d3] bg-white px-2.5 py-1 text-xs font-medium text-[#58635f] hover:bg-[#ede9e0]"
+                  className="rounded-lg border border-[var(--c-border)] bg-[var(--c-surface)] px-2.5 py-1 text-[13px] font-medium text-[var(--c-muted)] hover:bg-[var(--c-surface-2)]"
                 >
                   {p.replace(", Brooklyn, NY", " · BK").replace(", New York, NY", "")}
                 </button>
@@ -175,7 +147,7 @@ export default function Home() {
         </section>
 
         {error && (
-          <div className="mt-6 rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-800">
+          <div className="mt-6 rounded-xl border border-[var(--c-bad)] bg-[var(--c-bad-soft)] p-4 text-sm text-[var(--c-bad)]">
             {error}
           </div>
         )}
@@ -183,7 +155,7 @@ export default function Home() {
         {report && report.feedsOk && (!report.feedsOk.pluto || !report.feedsOk.hpd) && (
           <div
             role="status"
-            className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900"
+            className="mt-6 rounded-xl border border-[var(--c-warn)] bg-[var(--c-warn-soft)] p-4 text-sm text-[var(--c-warn)]"
           >
             Some city data didn&apos;t load (
             {[!report.feedsOk.pluto && "PLUTO building data", !report.feedsOk.hpd && "HPD registration"]
@@ -197,17 +169,17 @@ export default function Home() {
           <section
             aria-live="polite"
             aria-busy={loading}
-            className="mt-10 rounded-xl border border-[#d4d8d3] bg-white p-6 space-y-6"
+            className="mt-10 rounded-xl border border-[var(--c-border)] bg-[var(--c-surface)] p-6 space-y-6"
           >
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#d4d8d3] pb-4">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--c-border)] pb-4">
               <div>
                 <span
-                  className={`inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider ${
+                  className={`inline-flex items-center gap-1.5 text-[13px] font-semibold ${
                     report.status === "likely"
-                      ? "text-[#087f5b]"
+                      ? "text-[var(--c-accent)]"
                       : report.status === "check"
-                      ? "text-amber-700"
-                      : "text-[#58635f]"
+                      ? "text-[var(--c-warn)]"
+                      : "text-[var(--c-muted)]"
                   }`}
                 >
                   {report.status === "likely" ? (
@@ -217,58 +189,58 @@ export default function Home() {
                   )}
                   {report.feedsOk?.pluto === false ? "Building data unavailable" : report.verdict}
                 </span>
-                <h2 className="dk-display mt-1.5 text-2xl font-semibold text-[#17201d]">
+                <h2 className="dk-display mt-1.5 text-2xl font-semibold text-[var(--c-ink)]">
                   {report.address}
                 </h2>
               </div>
               {report.bbl && (
-                <span className="rounded bg-[#ede9e0] px-2.5 py-1 font-mono text-xs text-[#58635f]">
+                <span className="rounded bg-[var(--c-surface-2)] px-2.5 py-1 text-[13px] text-[var(--c-muted)]">
                   BBL {report.bbl}
                 </span>
               )}
             </div>
 
             {report.feedsOk?.pluto !== false && (
-              <p className="text-sm leading-relaxed text-[#58635f]">{report.explanation}</p>
+              <p className="text-sm leading-relaxed text-[var(--c-muted)]">{report.explanation}</p>
             )}
 
-            <div className="grid grid-cols-2 divide-y divide-[#d4d8d3] rounded-xl border border-[#d4d8d3] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+            <div className="grid grid-cols-2 divide-y divide-[var(--c-border)] rounded-xl border border-[var(--c-border)] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
               <div className="p-4">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-[#58635f]">Year Built</div>
-                <div className="mt-1 text-xl font-bold tabular-nums">{report.feedsOk?.pluto === false ? "n/a" : report.yearBuilt ?? "—"}</div>
+                <div className="text-[13px] text-[var(--c-muted)]">Year Built</div>
+                <div className="mt-1 text-xl font-semibold tabular-nums">{report.feedsOk?.pluto === false ? "n/a" : report.yearBuilt ?? "—"}</div>
               </div>
               <div className="p-4">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-[#58635f]">Res. Units</div>
-                <div className="mt-1 text-xl font-bold tabular-nums">{report.feedsOk?.pluto === false ? "n/a" : report.unitsRes ?? "—"}</div>
+                <div className="text-[13px] text-[var(--c-muted)]">Res. Units</div>
+                <div className="mt-1 text-xl font-semibold tabular-nums">{report.feedsOk?.pluto === false ? "n/a" : report.unitsRes ?? "—"}</div>
               </div>
               <div className="p-4">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-[#58635f]">Floors / Class</div>
-                <div className="mt-1 text-xl font-bold tabular-nums">
+                <div className="text-[13px] text-[var(--c-muted)]">Floors / Class</div>
+                <div className="mt-1 text-xl font-semibold tabular-nums">
                   {report.feedsOk?.pluto === false
                     ? "n/a"
                     : `${report.numFloors ?? "—"} ${report.bldgClass ? `(${report.bldgClass})` : ""}`}
                 </div>
               </div>
               <div className="p-4">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-[#58635f]">HPD Registered</div>
+                <div className="text-[13px] text-[var(--c-muted)]">HPD Registered</div>
                 <div className="mt-1 text-xl font-bold">{report.feedsOk?.hpd === false ? "n/a" : report.hpdRegistered ? "Yes" : "No"}</div>
               </div>
             </div>
 
             {report.ownerName && (
-              <div className="flex items-center gap-2 text-xs text-[#58635f]">
+              <div className="flex items-center gap-2 text-xs text-[var(--c-muted)]">
                 <Building className="h-4 w-4" />
-                Recorded Owner (PLUTO): <span className="font-semibold text-[#17201d]">{report.ownerName}</span>
+                Recorded Owner (PLUTO): <span className="font-semibold text-[var(--c-ink)]">{report.ownerName}</span>
               </div>
             )}
 
             {/* Interactive Rent Overcharge Estimator */}
-            <div className="rounded-xl border border-[#d4d8d3] bg-[#f7f5f0] p-4 space-y-3">
+            <div className="rounded-xl border border-[var(--c-border)] bg-[var(--c-bg)] p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#17201d]">
+                <span className="text-[13px] font-semibold text-[var(--c-ink)]">
                   Interactive Overcharge Estimator
                 </span>
-                <span className="font-mono text-sm font-bold text-[#087f5b]">
+                <span className="text-sm font-semibold tabular-nums text-[var(--c-accent)]">
                   Your Rent: ${monthlyRent.toLocaleString()}/mo
                 </span>
               </div>
@@ -280,33 +252,33 @@ export default function Home() {
                 value={monthlyRent}
                 onChange={(e) => setMonthlyRent(Number(e.target.value))}
                 aria-label="Current monthly rent"
-                className="w-full accent-[#087f5b]"
+                className="w-full accent-[var(--c-accent)]"
               />
               <div className="grid gap-2 text-xs sm:grid-cols-2">
-                <div className="rounded-lg border border-[#d4d8d3] bg-white p-3">
-                  <div className="text-[#58635f]">Typical stabilized baseline (~65%)</div>
-                  <div className="mt-0.5 text-base font-bold text-[#17201d]">
+                <div className="rounded-lg border border-[var(--c-border)] bg-[var(--c-surface)] p-3">
+                  <div className="text-[var(--c-muted)]">Typical stabilized baseline (~65%)</div>
+                  <div className="mt-0.5 text-base font-bold text-[var(--c-ink)]">
                     ~${Math.round(monthlyRent * 0.65).toLocaleString()}/mo
                   </div>
                 </div>
-                <div className="rounded-lg border border-[#d4d8d3] bg-white p-3">
-                  <div className="text-[#58635f]">Est. annual overcharge (if stabilized)</div>
-                  <div className="mt-0.5 text-base font-bold text-[#087f5b]">
+                <div className="rounded-lg border border-[var(--c-border)] bg-[var(--c-surface)] p-3">
+                  <div className="text-[var(--c-muted)]">Est. annual overcharge (if stabilized)</div>
+                  <div className="mt-0.5 text-base font-bold text-[var(--c-accent)]">
                     ~${Math.round(monthlyRent * 0.35 * 12).toLocaleString()}/yr
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#d4d8d3] pt-4">
-              <span className="text-xs text-[#58635f]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--c-border)] pt-4">
+              <span className="text-xs text-[var(--c-muted)]">
                 Want official proof of your apartment&apos;s rent history?
               </span>
               <a
                 href="https://portal.hcr.ny.gov/app/ask"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#087f5b] px-4 py-2 text-xs font-bold text-white hover:opacity-90"
+                className="inline-flex items-center gap-1.5 rounded-lg nn-key px-4 py-2 text-xs font-bold text-white hover:opacity-90"
               >
                 Request Official NY HCR Rent History
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -315,13 +287,13 @@ export default function Home() {
           </section>
         )}
 
-        <footer className="mt-14 flex flex-wrap items-center justify-between gap-2 border-t border-[#d4d8d3] pt-6 text-xs text-[#58635f]">
-          <span>Built by Drevic — Need a custom web app or site?</span>
+        <footer className="mt-14 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--c-border)] pt-6 text-xs text-[var(--c-muted)]">
+          <span>Built by Drevic. Need a custom web app or site?</span>
           <a
             href="https://drevic.com?ref=rentcheck"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-[#087f5b] hover:underline"
+            className="inline-flex items-center gap-1 font-semibold text-[var(--c-accent)] hover:underline"
           >
             drevic.com
             <ArrowUpRight className="h-3.5 w-3.5" />

@@ -86,7 +86,7 @@ export default function Home() {
       <main className="mx-auto max-w-5xl px-4 pb-24 pt-10 sm:px-6 sm:pt-14">
         <section className="grid gap-8 border-b border-[var(--c-border)] pb-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div className="space-y-3">
-            <div className="text-[13px] font-semibold text-[var(--c-accent)]">
+            <div className="text-[0.8125rem] font-semibold text-[var(--c-accent)]">
               NYC Rent Stabilization Check
             </div>
             <h1 data-reveal-text className="dk-display text-[2.6rem] font-semibold text-[var(--c-ink)] sm:text-5xl">
@@ -125,7 +125,7 @@ export default function Home() {
                 type="submit"
                 disabled={loading}
                 data-magnetic="0.28"
-                className="shrink-0 rounded-lg nn-key px-4 py-2 text-[13px] font-semibold text-white hover:opacity-90 disabled:opacity-60"
+                className="shrink-0 rounded-lg nn-key px-4 py-2 text-[0.8125rem] font-semibold text-[var(--c-surface)] hover:opacity-90 disabled:opacity-60"
               >
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Check"}
               </button>
@@ -137,7 +137,7 @@ export default function Home() {
                   key={p}
                   type="button"
                   onClick={() => lookup(p)}
-                  className="rounded-lg border border-[var(--c-border)] bg-[var(--c-surface)] px-2.5 py-1 text-[13px] font-medium text-[var(--c-muted)] hover:bg-[var(--c-surface-2)]"
+                  className="rounded-lg border border-[var(--c-border)] bg-[var(--c-surface)] px-2.5 py-1 text-[0.8125rem] font-medium text-[var(--c-muted)] hover:bg-[var(--c-surface-2)]"
                 >
                   {p.replace(", Brooklyn, NY", " · BK").replace(", New York, NY", "")}
                 </button>
@@ -174,7 +174,7 @@ export default function Home() {
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--c-border)] pb-4">
               <div>
                 <span
-                  className={`inline-flex items-center gap-1.5 text-[13px] font-semibold ${
+                  className={`inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold ${
                     report.status === "likely"
                       ? "text-[var(--c-accent)]"
                       : report.status === "check"
@@ -194,7 +194,7 @@ export default function Home() {
                 </h2>
               </div>
               {report.bbl && (
-                <span className="rounded bg-[var(--c-surface-2)] px-2.5 py-1 text-[13px] text-[var(--c-muted)]">
+                <span className="rounded bg-[var(--c-surface-2)] px-2.5 py-1 text-[0.8125rem] text-[var(--c-muted)]">
                   BBL {report.bbl}
                 </span>
               )}
@@ -206,15 +206,15 @@ export default function Home() {
 
             <div className="grid grid-cols-2 divide-y divide-[var(--c-border)] rounded-xl border border-[var(--c-border)] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
               <div className="p-4">
-                <div className="text-[13px] text-[var(--c-muted)]">Year Built</div>
+                <div className="text-[0.8125rem] text-[var(--c-muted)]">Year Built</div>
                 <div className="mt-1 text-xl font-semibold tabular-nums">{report.feedsOk?.pluto === false ? "n/a" : report.yearBuilt ?? "—"}</div>
               </div>
               <div className="p-4">
-                <div className="text-[13px] text-[var(--c-muted)]">Res. Units</div>
+                <div className="text-[0.8125rem] text-[var(--c-muted)]">Res. Units</div>
                 <div className="mt-1 text-xl font-semibold tabular-nums">{report.feedsOk?.pluto === false ? "n/a" : report.unitsRes ?? "—"}</div>
               </div>
               <div className="p-4">
-                <div className="text-[13px] text-[var(--c-muted)]">Floors / Class</div>
+                <div className="text-[0.8125rem] text-[var(--c-muted)]">Floors / Class</div>
                 <div className="mt-1 text-xl font-semibold tabular-nums">
                   {report.feedsOk?.pluto === false
                     ? "n/a"
@@ -222,7 +222,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="p-4">
-                <div className="text-[13px] text-[var(--c-muted)]">HPD Registered</div>
+                <div className="text-[0.8125rem] text-[var(--c-muted)]">HPD Registered</div>
                 <div className="mt-1 text-xl font-bold">{report.feedsOk?.hpd === false ? "n/a" : report.hpdRegistered ? "Yes" : "No"}</div>
               </div>
             </div>
@@ -237,7 +237,7 @@ export default function Home() {
             {/* Interactive Rent Overcharge Estimator */}
             <div className="rounded-xl border border-[var(--c-border)] bg-[var(--c-bg)] p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[13px] font-semibold text-[var(--c-ink)]">
+                <span className="text-[0.8125rem] font-semibold text-[var(--c-ink)]">
                   Interactive Overcharge Estimator
                 </span>
                 <span className="text-sm font-semibold tabular-nums text-[var(--c-accent)]">
@@ -278,7 +278,7 @@ export default function Home() {
                 href="https://portal.hcr.ny.gov/app/ask"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg nn-key px-4 py-2 text-xs font-bold text-white hover:opacity-90"
+                className="inline-flex items-center gap-1.5 rounded-lg nn-key px-4 py-2 text-xs font-bold text-[var(--c-surface)] hover:opacity-90"
               >
                 Request Official NY HCR Rent History
                 <ExternalLink className="h-3.5 w-3.5" />

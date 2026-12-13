@@ -12,9 +12,18 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nycnow.app"),
   title: "RentCheck NYC — Should Your Apartment Be Rent-Stabilized?",
   description:
     "Check NYC PLUTO building age, unit count, and HPD registration to see if your apartment qualifies for NYC Rent Stabilization.",
+  // This app also answers on its own domains. nycnow.app is the address search engines should index.
+  alternates: { canonical: "https://nycnow.app/rent" },
+  openGraph: {
+    type: "website",
+    siteName: "NYC Now",
+    url: "https://nycnow.app/rent",
+    locale: "en_US",
+  },
 };
 
 export default function RootLayout({

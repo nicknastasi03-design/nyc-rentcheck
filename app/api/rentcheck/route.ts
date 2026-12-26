@@ -72,7 +72,7 @@ export async function GET(request: NextRequest) {
     let status: "likely" | "check" | "unlikely" = "check";
     let verdict = "Check Tax Abatement / DHCR History";
     let explanation =
-      "Could not confirm pre-1974 stabilization from PLUTO alone—request your official rent history from NY HCR.";
+      "Could not confirm pre-1974 stabilization from PLUTO alone. Request your official rent history from NY HCR.";
 
     if (yearBuilt && unitsRes !== null) {
       if (yearBuilt > 0 && yearBuilt < 1974 && unitsRes >= 6) {
@@ -81,7 +81,7 @@ export async function GET(request: NextRequest) {
         explanation = `Built in ${yearBuilt} with ${unitsRes} residential units. Buildings in NYC built before 1974 with 6+ units are generally covered by Rent Stabilization unless legally deregulated (e.g., co-op/condo conversion).`;
       } else if (yearBuilt >= 1974 && unitsRes >= 6) {
         status = "check";
-        verdict = "Post-1974 Building — Check 421-a / J-51 Tax Breaks";
+        verdict = "Post-1974 Building: Check 421-a / J-51 Tax Breaks";
         explanation = `Built in ${yearBuilt} with ${unitsRes} residential units. Not pre-1974 stabilized, but many post-1974 buildings are temporarily rent-stabilized under 421-a or J-51 tax abatements.`;
       } else {
         status = "unlikely";

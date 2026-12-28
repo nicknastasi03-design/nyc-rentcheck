@@ -35,7 +35,7 @@ interface RentReport {
 const PRESETS = [
   "725 Bergen St, Brooklyn, NY",
   "200 Eastern Pkwy, Brooklyn, NY",
-  "600 Washington Ave, Brooklyn, NY",
+  "620 Washington Ave, Brooklyn, NY",
   "145 E 16th St, New York, NY",
 ];
 

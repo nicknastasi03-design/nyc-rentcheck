@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { pickAddress, NO_ADDRESS } from "@/lib/address";
 
 export const maxDuration = 30;
 
@@ -37,11 +38,11 @@ export async function GET(request: NextRequest) {
           addendum?: { pad?: { bbl?: string; bin?: string } };
         };
       }>;
-    }>(`https://geosearch.planninglabs.nyc/v2/search?text=${encodeURIComponent(address)}&size=1`);
+    }>(`https://geosearch.planninglabs.nyc/v2/search?text=${encodeURIComponent(address)}&size=10`);
 
-    const feat = geo.features?.[0];
+    const feat = pickAddress(address, geo.features);
     if (!feat?.properties?.label) {
-      return NextResponse.json({ error: "Address not found in NYC." }, { status: 404 });
+      return NextResponse.json({ error: NO_ADDRESS }, { status: 404 });
     }
 
     const bbl = feat.properties.addendum?.pad?.bbl;

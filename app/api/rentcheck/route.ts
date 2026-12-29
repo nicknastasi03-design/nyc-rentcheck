@@ -76,18 +76,29 @@ export async function GET(request: NextRequest) {
       "Could not confirm pre-1974 stabilization from PLUTO alone. Request your official rent history from NY HCR.";
 
     if (yearBuilt && unitsRes !== null) {
-      if (yearBuilt > 0 && yearBuilt < 1974 && unitsRes >= 6) {
+      const facts = `Built in ${yearBuilt} with ${unitsRes} residential unit${unitsRes === 1 ? "" : "s"}.`;
+      if (unitsRes === 0) {
+        verdict = "No Apartments Listed In City Records";
+        explanation = `City property records list no homes in this building. Check that the address is right, then ask NY HCR for your rent history.`;
+      } else if (yearBuilt < 1974 && unitsRes >= 6) {
         status = "likely";
         verdict = "Likely Rent-Stabilized (Pre-1974, 6+ Units)";
-        explanation = `Built in ${yearBuilt} with ${unitsRes} residential units. Buildings in NYC built before 1974 with 6+ units are generally covered by Rent Stabilization unless legally deregulated (e.g., co-op/condo conversion).`;
-      } else if (yearBuilt >= 1974 && unitsRes >= 6) {
-        status = "check";
-        verdict = "Post-1974 Building: Check 421-a / J-51 Tax Breaks";
-        explanation = `Built in ${yearBuilt} with ${unitsRes} residential units. Not pre-1974 stabilized, but many post-1974 buildings are temporarily rent-stabilized under 421-a or J-51 tax abatements.`;
+        explanation =
+          yearBuilt < 1947
+            ? `${facts} In a building from before February 1947 with 6 or more units, tenants who moved in after June 30, 1971 are generally rent-stabilized. Someone living there continuously since before July 1, 1971 may be rent controlled instead. An apartment or building may also have been legally deregulated, for example by a co-op or condo conversion.`
+            : `${facts} Buildings with 6 or more units built from February 1947 through 1973 are generally rent-stabilized, unless an apartment or building was legally deregulated (for example by a co-op or condo conversion).`;
+        if (/^(C6|C8|D0|D4|R)/.test(bldgClass || "")) {
+          status = "check";
+          verdict = "Co-op Or Condo: Check The Rent History";
+          explanation = `${facts} City records class this building as a co-op or condo. A rent-regulated tenant who lived there before a non-eviction conversion and did not buy stays regulated. Other apartments may not be. Your rent history from NY HCR settles it.`;
+        }
+      } else if (yearBuilt >= 1974 && unitsRes >= 3) {
+        verdict = "Built 1974 Or Later: Check For Tax Breaks";
+        explanation = `${facts} A building this new with 3 or more units can be rent-stabilized if it got special tax benefits such as 421-a or J-51, generally while they last. This check does not see tax benefits.`;
       } else {
         status = "unlikely";
-        verdict = `Fewer Than 6 Units (${unitsRes} Residential Units)`;
-        explanation = `Built in ${yearBuilt} with ${unitsRes} residential unit${unitsRes === 1 ? "" : "s"}. Buildings with under 6 units are usually market-rate unless they received J-51 or 421-a tax benefits.`;
+        verdict = `Probably Not: ${unitsRes} Residential Unit${unitsRes === 1 ? "" : "s"}`;
+        explanation = `${facts} Stabilization generally needs 6 or more units, or 3 or more in a building built or heavily renovated since 1974 with special tax benefits.`;
       }
     }
 

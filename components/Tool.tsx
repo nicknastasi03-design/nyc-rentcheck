@@ -34,10 +34,9 @@ interface RentReport {
 }
 
 const PRESETS = [
-  "725 Bergen St, Brooklyn, NY",
-  "200 Eastern Pkwy, Brooklyn, NY",
-  "620 Washington Ave, Brooklyn, NY",
   "145 E 16th St, New York, NY",
+  "1100 Ocean Ave, Brooklyn, NY",
+  "888 Grand Concourse, Bronx, NY",
 ];
 
 export default function Tool({ children }: { children?: ReactNode }) {
@@ -45,7 +44,6 @@ export default function Tool({ children }: { children?: ReactNode }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<RentReport | null>(null);
-  const [monthlyRent, setMonthlyRent] = useState(3200);
   const abortRef = useRef<AbortController | null>(null);
 
   const lookup = useCallback(async (addr: string) => {
@@ -92,15 +90,15 @@ export default function Tool({ children }: { children?: ReactNode }) {
             </div>
             <h1 data-reveal-text className="dk-display text-[2.6rem] font-semibold text-[var(--c-ink)] sm:text-5xl">
               <span className="line-mask">
-                <span className="reveal-item">Should your apartment</span>
+                <span className="reveal-item">Is your apartment</span>
               </span>{" "}
               <span className="line-mask">
-                <span className="reveal-item">be rent-stabilized?</span>
+                <span className="reveal-item">rent-stabilized?</span>
               </span>
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-[var(--c-muted)]">
-              Queries NYC PLUTO property records (year built &amp; residential unit count) and HPD
-              registration to flag likely stabilization eligibility.
+              Usually yes if the building has 6 or more apartments and was built before 1974, with exceptions.
+              Type your address to see both numbers. Your rent history from the state confirms it.
             </p>
           </div>
 
@@ -142,7 +140,7 @@ export default function Tool({ children }: { children?: ReactNode }) {
                   onClick={() => lookup(p)}
                   className="nn-k"
                 >
-                  {p.replace(", Brooklyn, NY", " · BK").replace(", New York, NY", "")}
+                  {p.replace(", Brooklyn, NY", " · BK").replace(", Bronx, NY", " · BX").replace(", New York, NY", "")}
                 </button>
               ))}
             </div>
@@ -237,42 +235,6 @@ export default function Tool({ children }: { children?: ReactNode }) {
                 Recorded Owner (PLUTO): <span className="font-semibold text-[var(--c-ink)]">{report.ownerName}</span>
               </div>
             )}
-
-            {/* Interactive Rent Overcharge Estimator */}
-            <div className="nn-sheet space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[0.8125rem] font-semibold text-[var(--c-ink)]">
-                  Interactive Overcharge Estimator
-                </span>
-                <span className="text-sm font-semibold tabular-nums text-[var(--c-accent)]">
-                  Your Rent: ${monthlyRent.toLocaleString()}/mo
-                </span>
-              </div>
-              <input
-                type="range"
-                min={1400}
-                max={6500}
-                step={50}
-                value={monthlyRent}
-                onChange={(e) => setMonthlyRent(Number(e.target.value))}
-                aria-label="Current monthly rent"
-                className="w-full accent-[var(--c-accent)]"
-              />
-              <div className="grid gap-2 text-xs sm:grid-cols-2">
-                <div className="border-t border-[var(--c-border)] pt-3">
-                  <div className="text-[var(--c-muted)]">Typical stabilized baseline (~65%)</div>
-                  <div className="mt-0.5 text-base font-bold text-[var(--c-ink)]">
-                    ~${Math.round(monthlyRent * 0.65).toLocaleString()}/mo
-                  </div>
-                </div>
-                <div className="border-t border-[var(--c-border)] pt-3">
-                  <div className="text-[var(--c-muted)]">Est. annual overcharge (if stabilized)</div>
-                  <div className="mt-0.5 text-base font-bold text-[var(--c-accent)]">
-                    ~${Math.round(monthlyRent * 0.35 * 12).toLocaleString()}/yr
-                  </div>
-                </div>
-              </div>
-            </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--c-border)] pt-4">
               <span className="text-xs text-[var(--c-muted)]">

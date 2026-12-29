@@ -66,6 +66,7 @@ export default function Tool({ children }: { children?: ReactNode }) {
       setReport(json as RentReport);
     } catch (e) {
       if (e instanceof DOMException && e.name === "AbortError") return;
+      setReport(null); // never leave the last address's results under an error
       setError(e instanceof Error ? e.message : "Failed to check address");
     } finally {
       if (abortRef.current === controller) setLoading(false);

@@ -64,7 +64,7 @@ export async function GET(request: NextRequest) {
     const pluto = plutoRes.status === "fulfilled" ? plutoRes.value[0] : undefined;
     const hpd = hpdRes.status === "fulfilled" ? hpdRes.value[0] : undefined;
 
-    const yearBuilt = pluto?.yearbuilt ? Number(pluto.yearbuilt) : null;
+    const yearBuilt = Number(pluto?.yearbuilt) || null;
     const unitsRes = pluto?.unitsres ? Number(pluto.unitsres) : null;
     const numFloors = pluto?.numfloors ? Number(pluto.numfloors) : null;
     const bldgClass = pluto?.bldgclass || null;

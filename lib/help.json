@@ -1,0 +1,196 @@
+{
+ "checked": "December 28, 2026",
+ "note": "General information, not legal advice. NYC Now isn't affiliated with these offices and groups, and each one decides who it can help. Rules, fees and hours change, so confirm before you go.",
+ "situations": [
+  {
+   "id": "status",
+   "label": "Am I stabilized?",
+   "steps": [
+    "rent-history",
+    "met-council"
+   ],
+   "more": [
+    "overcharge",
+    "good-cause"
+   ]
+  },
+  {
+   "id": "overcharged",
+   "label": "Rent looks too high",
+   "steps": [
+    "rent-history",
+    "overcharge",
+    "met-council"
+   ],
+   "more": [
+    "lsnyc",
+    "legal-aid"
+   ]
+  },
+  {
+   "id": "freeze",
+   "label": "Senior or disabled",
+   "steps": [
+    "rent-freeze",
+    "one-shot"
+   ],
+   "more": [
+    "homebase",
+    "met-council"
+   ]
+  },
+  {
+   "id": "market",
+   "label": "Not stabilized",
+   "steps": [
+    "good-cause",
+    "met-council"
+   ],
+   "more": [
+    "rtc",
+    "hca"
+   ]
+  },
+  {
+   "id": "eviction",
+   "label": "Facing eviction",
+   "steps": [
+    "rtc",
+    "hca",
+    "one-shot"
+   ],
+   "more": [
+    "homebase",
+    "legal-aid",
+    "lsnyc",
+    "lockout"
+   ]
+  }
+ ],
+ "resources": {
+  "rent-history": {
+   "name": "Order your rent history",
+   "by": "NY State Homes and Community Renewal",
+   "who": "Tenants who think the apartment is or was rent-stabilized",
+   "what": "The state mails you the rents your landlord registered. It takes about 20 business days, and it's the best proof of status.",
+   "cost": "Free",
+   "phone": "833-499-0343",
+   "url": "https://portal.hcr.ny.gov/app/ask",
+   "link": "Request it from the state"
+  },
+  "met-council": {
+   "name": "Tenants' rights hotline",
+   "by": "Met Council on Housing, nonprofit",
+   "who": "Any NYC tenant",
+   "what": "Trained volunteers explain your rights on rent, leases, repairs and deposits. They aren't lawyers.",
+   "cost": "Free",
+   "phone": "212-979-0611",
+   "hours": "Mon and Wed 1:30 to 8 PM, Fri 1:30 to 5 PM",
+   "url": "https://www.metcouncilonhousing.org/",
+   "link": "Met Council on Housing"
+  },
+  "overcharge": {
+   "name": "File a rent overcharge complaint",
+   "by": "NY State Homes and Community Renewal",
+   "who": "Rent-stabilized or rent-controlled tenants charged more than the legal rent",
+   "what": "File online through Rent Connect, or with form RA-89 (RA-89C if you're rent-controlled). Get your rent history first.",
+   "cost": "Free",
+   "phone": "833-499-0343",
+   "url": "https://hcr.ny.gov/rent-increases-and-rent-overcharge",
+   "link": "Rent overcharge help"
+  },
+  "good-cause": {
+   "name": "Check Good Cause Eviction",
+   "by": "NYC Housing Preservation and Development",
+   "who": "Market-rate tenants facing a big increase or no renewal",
+   "what": "See which homes the law covers, which it leaves out and what your landlord has to tell you.",
+   "cost": "Free",
+   "phone": "311",
+   "url": "https://www.nyc.gov/site/hpd/services-and-information/good-cause-eviction.page",
+   "link": "Good Cause rules"
+  },
+  "lsnyc": {
+   "name": "Legal Services NYC",
+   "by": "Nonprofit",
+   "who": "Low-income New Yorkers with a housing problem",
+   "what": "Speak to an intake specialist in any language about free legal help.",
+   "cost": "Free",
+   "phone": "917-661-4500",
+   "hours": "Mon to Fri, 9:30 AM to 4 PM",
+   "url": "https://www.legalservicesnyc.org/contact-us/",
+   "link": "Contact Legal Services NYC"
+  },
+  "legal-aid": {
+   "name": "The Legal Aid Society",
+   "by": "Nonprofit",
+   "who": "Low-income tenants with a housing problem",
+   "what": "Call the office in your borough to see if you qualify for a free lawyer. The page lists each number.",
+   "cost": "Free",
+   "phone": "212-577-3300",
+   "url": "https://legalaidnyc.org/get-help/housing-problems/",
+   "link": "Borough offices"
+  },
+  "rent-freeze": {
+   "name": "Freeze your rent",
+   "by": "NYC Department of Finance",
+   "who": "Rent-regulated tenants 62 or older (SCRIE), or 18 or older with a qualifying disability benefit (DRIE)",
+   "what": "The city covers future increases. Household income must be $75,000 or less, with more than a third of it going to rent.",
+   "cost": "Free",
+   "phone": "311",
+   "url": "https://www.nyc.gov/site/rentfreeze/index.page",
+   "link": "Check and apply"
+  },
+  "one-shot": {
+   "name": "Emergency rent money",
+   "by": "NYC Human Resources Administration",
+   "who": "People behind on rent after an emergency",
+   "what": "Apply for a One Shot Deal on ACCESS HRA. You don't need a court case first. Most people have to pay back at least part of it.",
+   "cost": "Free to apply",
+   "phone": "718-557-1399",
+   "url": "https://www.nyc.gov/site/hra/help/rent-back-on-track.page",
+   "link": "How to apply"
+  },
+  "homebase": {
+   "name": "Homebase",
+   "by": "NYC Human Resources Administration",
+   "who": "People who could lose their housing soon",
+   "what": "A counselor helps you make a plan to stay housed. Call the office for your ZIP code before you go.",
+   "cost": "Free",
+   "phone": "311",
+   "url": "https://www.nyc.gov/site/hra/help/homebase.page",
+   "link": "Find your office"
+  },
+  "rtc": {
+   "name": "Free eviction lawyer",
+   "by": "NYC Office of Civil Justice",
+   "who": "Tenants facing eviction in Housing Court or by NYCHA, whatever their immigration status",
+   "what": "Call 311 and ask for the Tenant Helpline. If you have a court date, go, and tell the judge \"I would like an attorney.\"",
+   "cost": "Free",
+   "phone": "311",
+   "when": "Don't miss your first court date.",
+   "url": "https://www.nyc.gov/site/hra/help/legal-services-for-tenants.page",
+   "link": "Legal help for tenants"
+  },
+  "hca": {
+   "name": "Housing Court Answers",
+   "by": "Nonprofit",
+   "who": "Tenants with a court case, back rent or repairs that aren't getting done",
+   "what": "Ask how a case works and what to file. They can also screen you for charities that help with back rent.",
+   "cost": "Free",
+   "phone": "212-962-4795",
+   "hours": "Mon to Fri, 9 AM to 5 PM",
+   "url": "https://housingcourtanswers.org/contact-us/",
+   "link": "Contact the hotline"
+  },
+  "lockout": {
+   "name": "Locked out of your home",
+   "by": "NYPD and NYC 311",
+   "who": "Tenants whose landlord changed the locks or cut off heat, water or power to force them out",
+   "what": "Call 911. Only a city marshal or sheriff can carry out an eviction.",
+   "cost": "Free",
+   "phone": "911",
+   "url": "https://portal.311.nyc.gov/article/?kanumber=KA-02518",
+   "link": "Illegal eviction rules"
+  }
+ }
+}

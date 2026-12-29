@@ -2,6 +2,7 @@
 
 import { BASE } from "@/lib/base";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import GetHelp from "@/components/GetHelp";
 import MotionShell from "@/components/MotionShell";
 import ToolModel, { ToolLcd } from "@/components/ToolModel";
 import {
@@ -289,6 +290,19 @@ export default function Tool({ children }: { children?: ReactNode }) {
             </div>
           </section>
         )}
+
+        <GetHelp
+          situation={report && report.feedsOk?.pluto !== false ? (report.status === "unlikely" ? "market" : "status") : undefined}
+          why={
+            !report || report.feedsOk?.pluto === false
+              ? undefined
+              : report.status === "likely"
+                ? "This building is likely to have stabilized apartments. Your rent history is what proves yours."
+                : report.status === "unlikely"
+                  ? "This building doesn't look stabilized, so check whether Good Cause Eviction covers you."
+                  : undefined
+          }
+        />
 
         {children}
 

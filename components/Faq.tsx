@@ -49,7 +49,7 @@ export default function Faq(): ReactNode {
         <h2 id="rules-heading" className="dk-display text-2xl font-semibold sm:text-3xl">
           Rent-stabilized building lookup: what your result means
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-[var(--c-muted)]">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed">
           The lookup shows the year your building was built and how many homes it has. Here is what those two numbers
           generally mean, using the{" "}
           <a href={HCR_RULES} target="_blank" rel="noreferrer" className={LINK}>state&apos;s rules</a>.
@@ -57,7 +57,7 @@ export default function Faq(): ReactNode {
           buying keeps that protection, but other apartments may not have it.
         </p>
         <div className="nn-sheet mt-4">
-          <table className="w-full text-left text-sm">
+          <table className="w-full max-w-3xl text-left text-[0.9375rem]">
             <thead>
               <tr>
                 <th scope="col" className="py-2 pr-4 font-semibold">Your building</th>
@@ -68,18 +68,18 @@ export default function Faq(): ReactNode {
               {RULES.map(([building, answer]) => (
                 <tr key={building} className="border-t border-[var(--c-border)] align-top">
                   <th scope="row" className="w-2/5 py-3 pr-4 font-semibold">{building}</th>
-                  <td className="py-3 leading-relaxed text-[var(--c-muted)]">{answer}</td>
+                  <td className="py-3 leading-relaxed">{answer}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-sm leading-relaxed text-[var(--c-muted)]">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed">
           Example, looked up December 29, 2026: 145 East 16th Street in Manhattan shows year built 1963, 231 homes and a
           current HPD registration on file. That makes it likely stabilized. It does not prove any one apartment is, so
           the next step there is the rent history.
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-[var(--c-muted)]">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed">
           RentCheck does not search the state&apos;s list of registered buildings. You can look for your address in the{" "}
           <a href={RGB_LISTS} target="_blank" rel="noreferrer" className={LINK}>Rent Guidelines Board building lists</a>,
           which are borough PDFs. To check the price or an increase, use{" "}
@@ -90,7 +90,7 @@ export default function Faq(): ReactNode {
         <h2 id="history-heading" className="dk-display text-2xl font-semibold sm:text-3xl">
           How to request your rent history
         </h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--c-muted)]">
+        <ul className="mt-4 max-w-2xl text-base leading-relaxed [&>li]:border-t [&>li]:border-[var(--c-border)] [&>li]:py-3">
           <li>
             Online: use the{" "}
             <a href="https://portal.hcr.ny.gov/app/ask" target="_blank" rel="noreferrer" className={LINK}>state&apos;s request form</a>.
@@ -106,7 +106,7 @@ export default function Faq(): ReactNode {
           </li>
           <li>Questions: HCR&apos;s rent information line is 833-499-0343.</li>
         </ul>
-        <p className="mt-3 text-sm leading-relaxed text-[var(--c-muted)]">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed">
           Sources:{" "}
           <a href={HCR_HISTORY} target="_blank" rel="noreferrer" className={LINK}>HCR&apos;s tenant page</a>,{" "}
           <a href="https://portal.hcr.ny.gov/app/ask" target="_blank" rel="noreferrer" className={LINK}>HCR&apos;s request form</a> and{" "}
@@ -124,11 +124,11 @@ export default function Faq(): ReactNode {
             <details key={f.q} className="group px-4 py-3 sm:px-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold [&::-webkit-details-marker]:hidden">
                 <h3 className="text-base">{f.q}</h3>
-                <span aria-hidden="true" className="text-[var(--c-muted)] transition-transform group-open:rotate-45">
+                <span aria-hidden="true" className="text-2xl font-semibold transition-transform group-open:rotate-45">
                   +
                 </span>
               </summary>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--c-muted)]">{f.a}</p>
+              <p className="mt-2 max-w-2xl text-base leading-relaxed text-[var(--c-muted)]">{f.a}</p>
             </details>
           ))}
         </div>
@@ -137,10 +137,10 @@ export default function Faq(): ReactNode {
         <h2 id="related-heading" className="dk-display text-2xl font-semibold sm:text-3xl">
           Related tools
         </h2>
-        <ul className="mt-3 space-y-2 text-sm text-[var(--c-muted)]">
+        <ul className="mt-4 max-w-2xl text-base [&>li]:border-t [&>li]:border-[var(--c-border)] [&>li]:py-2">
           {RELATED.map((r) => (
             <li key={r.slug}>
-              <a href={`https://nycnow.app/${r.slug}`} className="inline-block py-1 font-semibold text-[var(--c-accent)] hover:underline">
+              <a href={`https://nycnow.app/${r.slug}`} className="inline-flex min-h-11 items-center font-bold">
                 {r.name}
               </a>
               : {r.what}

@@ -8,13 +8,9 @@ import MotionShell from "@/components/MotionShell";
 import ToolModel, { ToolLcd } from "@/components/ToolModel";
 import { nice, niceAddress } from "@/lib/names";
 import {
-  ArrowUpRight,
-  Building,
   CheckCircle2,
   ExternalLink,
   HelpCircle,
-  Loader2,
-  Search,
 } from "lucide-react";
 
 interface RentReport {
@@ -87,24 +83,14 @@ export default function Tool({ children }: { children?: ReactNode }) {
   }, [lookup]);
 
   return (
-    <div className="min-h-screen overflow-x-hidden">
+    <div className="min-h-screen">
       <MotionShell />
-      
-      <main className="mx-auto max-w-5xl px-4 pb-24 pt-10 sm:px-6 sm:pt-14">
+
+      <main className="mx-auto max-w-5xl px-4 pb-10 sm:px-6">
         <section className="nn-hero">
-          <div className="space-y-3">
-            <div className="text-[0.8125rem] font-semibold text-[var(--c-accent)]">
-              NYC rent stabilization check
-            </div>
-            <h1 data-reveal-text className="dk-display text-[2.6rem] font-semibold text-[var(--c-ink)] sm:text-5xl">
-              <span className="line-mask">
-                <span className="reveal-item">Is your apartment</span>
-              </span>{" "}
-              <span className="line-mask">
-                <span className="reveal-item">rent-stabilized?</span>
-              </span>
-            </h1>
-            <p className="max-w-xl text-base leading-relaxed text-[var(--c-muted)]">
+          <div>
+            <h1>Is your apartment rent-stabilized?</h1>
+            <p>
               Usually yes if the building has 6 or more apartments and was built before 1974, with exceptions.
               Type your address to see both numbers. Your rent history from the state confirms it.
             </p>
@@ -113,7 +99,9 @@ export default function Tool({ children }: { children?: ReactNode }) {
           <ToolModel slug="rent" />
           <div className="nn-deck">
             {loading ? (
-              <ToolLcd value="Checking" note="Type an address to check it" busy />
+              <ToolLcd value="Checking" note="Reading city building records" busy />
+            ) : error ? (
+              <ToolLcd value={query.trim() ? "No answer." : "Which building?"} note={error} />
             ) : !report ? (
               <ToolLcd value="Which building?" note="Type an address to check it" />
             ) : report.feedsOk?.pluto === false ? (
@@ -124,53 +112,39 @@ export default function Tool({ children }: { children?: ReactNode }) {
               <ToolLcd label={niceAddress(report.address)} value={{ likely: "Likely", check: "Maybe", unlikely: "Unlikely" }[report.status]} note={report.status === "check" ? "Could be rent-stabilized" : "to be rent-stabilized"} />
             )}
             <div className="nn-ctl">
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                lookup(query);
-              }}
-              className="nn-field"
-            >
-              <Search className="ml-2.5 h-4 w-4 shrink-0 text-[var(--c-muted)]" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Enter NYC street address..."
-                aria-label="NYC street address"
-                className="w-full bg-transparent py-2 text-sm text-[var(--c-ink)] placeholder-[var(--c-subtle)] outline-none"
-              />
-              <button
-                type="submit"
-                disabled={loading}
-                data-magnetic="0.28"
-                className="shrink-0 rounded-lg nn-key px-4 py-2 text-[0.8125rem] font-semibold text-[var(--c-surface)] hover:opacity-90 disabled:opacity-60"
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  lookup(query);
+                }}
+                className="nn-field"
               >
-                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Check"}
-              </button>
-            </form>
-
-            <div className="flex flex-wrap gap-1.5">
-              {PRESETS.map((p) => (
-                <button
-                  key={p}
-                  type="button"
-                  onClick={() => lookup(p)}
-                  className="nn-k"
-                >
-                  {p.replace(", Brooklyn, NY", " · BK").replace(", Bronx, NY", " · BX").replace(", New York, NY", "")}
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Your street address"
+                  aria-label="NYC street address"
+                  autoComplete="street-address"
+                  enterKeyHint="search"
+                />
+                <button type="submit" disabled={loading} className="nn-key">
+                  Check
                 </button>
-              ))}
-            </div>
+              </form>
+              <p role="alert" className="sr-only">{error}</p>
+
+              <p className="nn-label">Or try one of these</p>
+              <div className="nn-keys is-list" role="group" aria-label="Example addresses">
+                {PRESETS.map((p) => (
+                  <button key={p} type="button" onClick={() => lookup(p)} aria-pressed={query === p} className="nn-k">
+                    {p.replace(", Brooklyn, NY", ", Brooklyn").replace(", Bronx, NY", ", Bronx").replace(", New York, NY", ", Manhattan")}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </section>
-
-        {error && (
-          <div className="nn-note mt-6 bg-[var(--c-bad-soft)] p-4 text-sm text-[var(--c-bad)]">
-            {error}
-          </div>
-        )}
 
         {report && report.feedsOk && (!report.feedsOk.pluto || !report.feedsOk.hpd) && (
           <div
@@ -186,86 +160,50 @@ export default function Tool({ children }: { children?: ReactNode }) {
         )}
 
         {report && (
-          <section
-            aria-live="polite"
-            aria-busy={loading}
-            className="nn-sheet mt-10 space-y-6"
-          >
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--c-border)] pb-4">
-              <div>
-                <span
-                  className={`inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold ${
-                    report.status === "likely"
-                      ? "text-[var(--c-accent)]"
-                      : report.status === "check"
-                      ? "text-[var(--c-warn)]"
-                      : "text-[var(--c-muted)]"
-                  }`}
-                >
-                  {report.status === "likely" ? (
-                    <CheckCircle2 className="h-4 w-4" />
-                  ) : (
-                    <HelpCircle className="h-4 w-4" />
-                  )}
-                  {report.feedsOk?.pluto === false ? "Building data unavailable" : report.verdict}
-                </span>
-                <h2 className="dk-display mt-1.5 text-2xl font-semibold text-[var(--c-ink)]">
-                  {niceAddress(report.address)}
-                </h2>
-              </div>
-              {report.bbl && (
-                <span className="rounded bg-[var(--c-surface-2)] px-2.5 py-1 text-[0.8125rem] text-[var(--c-muted)]">
-                  BBL {report.bbl}
-                </span>
-              )}
+          <section aria-live="polite" aria-busy={loading} className="nn-sheet space-y-5">
+            <div>
+              <h2 className="dk-display text-[2rem]">{niceAddress(report.address)}</h2>
+              <p className="mt-2 flex items-center gap-2 text-base font-bold">
+                {report.status === "likely" ? <CheckCircle2 className="h-5 w-5 shrink-0" /> : <HelpCircle className="h-5 w-5 shrink-0" />}
+                {report.feedsOk?.pluto === false ? "Building data unavailable" : report.verdict}
+              </p>
             </div>
 
-            {report.feedsOk?.pluto !== false && (
-              <p className="text-sm leading-relaxed text-[var(--c-muted)]">{report.explanation}</p>
-            )}
+            {report.feedsOk?.pluto !== false && <p className="max-w-2xl text-base leading-relaxed">{report.explanation}</p>}
 
-            <div className="grid grid-cols-2 border-y border-[var(--c-border)] sm:grid-cols-4">
-              <div className="py-4 pr-4">
-                <div className="text-[0.8125rem] text-[var(--c-muted)]">Year built</div>
-                <div className="mt-1 text-xl font-semibold tabular-nums">{report.feedsOk?.pluto === false ? "n/a" : report.yearBuilt ?? "n/a"}</div>
-              </div>
-              <div className="py-4 pr-4">
-                <div className="text-[0.8125rem] text-[var(--c-muted)]">Res. units</div>
-                <div className="mt-1 text-xl font-semibold tabular-nums">{report.feedsOk?.pluto === false ? "n/a" : report.unitsRes ?? "n/a"}</div>
-              </div>
-              <div className="py-4 pr-4">
-                <div className="text-[0.8125rem] text-[var(--c-muted)]">Floors / class</div>
-                <div className="mt-1 text-xl font-semibold tabular-nums">
-                  {report.feedsOk?.pluto === false
-                    ? "n/a"
-                    : `${report.numFloors ?? "n/a"} ${report.bldgClass ? `(${report.bldgClass})` : ""}`}
+            <dl className="grid grid-cols-2 gap-x-5 sm:grid-cols-4">
+              {(
+                [
+                  ["Year built", report.feedsOk?.pluto === false ? "n/a" : report.yearBuilt ?? "n/a"],
+                  ["Homes", report.feedsOk?.pluto === false ? "n/a" : report.unitsRes ?? "n/a"],
+                  ["Floors and class", report.feedsOk?.pluto === false ? "n/a" : `${report.numFloors ?? "n/a"}${report.bldgClass ? ` (${report.bldgClass})` : ""}`],
+                  ["HPD registered", report.feedsOk?.hpd === false || !report.bin ? "n/a" : report.hpdRegistered ? "Yes" : "No"],
+                ] as const
+              ).map(([k, v]) => (
+                <div key={k} className="border-t border-[var(--c-border)] py-3">
+                  <dt className="text-[0.875rem] text-[var(--c-muted)]">{k}</dt>
+                  <dd className="text-[1.75rem] leading-tight font-extrabold tabular-nums [font-stretch:80%]">{v}</dd>
                 </div>
-              </div>
-              <div className="py-4 pr-4">
-                <div className="text-[0.8125rem] text-[var(--c-muted)]">HPD registered</div>
-                <div className="mt-1 text-xl font-bold">{report.feedsOk?.hpd === false || !report.bin ? "n/a" : report.hpdRegistered ? "Yes" : "No"}</div>
-              </div>
-            </div>
+              ))}
+            </dl>
 
-            {report.ownerName && (
-              <div className="flex items-center gap-2 text-xs text-[var(--c-muted)]">
-                <Building className="h-4 w-4" />
-                Recorded owner (PLUTO): <span className="font-semibold text-[var(--c-ink)]">{nice(report.ownerName)}</span>
+            {(report.ownerName || report.bbl) && (
+              <div className="border-t border-[var(--c-border)] pt-3 text-[0.875rem] text-[var(--c-muted)]">
+                {report.ownerName && <p>Recorded owner (PLUTO): <span className="font-bold text-[var(--c-ink)]">{nice(report.ownerName)}</span></p>}
+                {report.bbl && <p>Tax lot (BBL) {report.bbl}</p>}
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--c-border)] pt-4">
-              <span className="text-xs text-[var(--c-muted)]">
-                Want official proof of your apartment&apos;s rent history?
-              </span>
+            <div className="border-t border-[var(--c-border)] pt-4">
+              <p className="mb-3 text-base font-medium">Want official proof of your apartment&apos;s rent history?</p>
               <a
                 href="https://portal.hcr.ny.gov/app/ask"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg nn-key px-4 py-2 text-xs font-bold text-[var(--c-surface)] hover:opacity-90"
+                className="nn-key inline-flex min-h-13 items-center gap-2 rounded-xl px-5 py-2"
               >
                 Request official NY HCR rent history
-                <ExternalLink className="h-3.5 w-3.5" />
+                <ExternalLink className="h-4 w-4 shrink-0" />
               </a>
             </div>
           </section>
@@ -287,16 +225,15 @@ export default function Tool({ children }: { children?: ReactNode }) {
         {children}
 
 
-        <footer className="mt-14 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--c-border)] pt-6 text-xs text-[var(--c-muted)]">
+        <footer className="mt-14 flex flex-wrap items-center justify-between gap-x-6 border-t border-[var(--c-border)] pt-4 text-[0.875rem] text-[var(--c-muted)]">
           <span>Built by Drevic. Need a custom web app or site?</span>
           <a
             href="https://drevic.com?ref=rentcheck"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-[var(--c-accent)] hover:underline"
+            className="inline-flex min-h-11 items-center font-bold text-[var(--c-ink)] underline underline-offset-4"
           >
             drevic.com
-            <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </footer>
       </main>

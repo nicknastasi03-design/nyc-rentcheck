@@ -50,8 +50,13 @@ export default function Tool({ children }: { children?: ReactNode }) {
 
   const lookup = useCallback(async (addr: string) => {
     const clean = addr.trim();
-    if (!clean) return;
     abortRef.current?.abort();
+    if (!clean) {
+      setReport(null);
+      setLoading(false);
+      setError("Type a building number and street, like 145 E 16th St, Manhattan.");
+      return;
+    }
     const controller = new AbortController();
     abortRef.current = controller;
 
@@ -89,7 +94,7 @@ export default function Tool({ children }: { children?: ReactNode }) {
         <section className="nn-hero">
           <div className="space-y-3">
             <div className="text-[0.8125rem] font-semibold text-[var(--c-accent)]">
-              NYC Rent Stabilization Check
+              NYC rent stabilization check
             </div>
             <h1 data-reveal-text className="dk-display text-[2.6rem] font-semibold text-[var(--c-ink)] sm:text-5xl">
               <span className="line-mask">
@@ -221,15 +226,15 @@ export default function Tool({ children }: { children?: ReactNode }) {
 
             <div className="grid grid-cols-2 border-y border-[var(--c-border)] sm:grid-cols-4">
               <div className="py-4 pr-4">
-                <div className="text-[0.8125rem] text-[var(--c-muted)]">Year Built</div>
+                <div className="text-[0.8125rem] text-[var(--c-muted)]">Year built</div>
                 <div className="mt-1 text-xl font-semibold tabular-nums">{report.feedsOk?.pluto === false ? "n/a" : report.yearBuilt ?? "n/a"}</div>
               </div>
               <div className="py-4 pr-4">
-                <div className="text-[0.8125rem] text-[var(--c-muted)]">Res. Units</div>
+                <div className="text-[0.8125rem] text-[var(--c-muted)]">Res. units</div>
                 <div className="mt-1 text-xl font-semibold tabular-nums">{report.feedsOk?.pluto === false ? "n/a" : report.unitsRes ?? "n/a"}</div>
               </div>
               <div className="py-4 pr-4">
-                <div className="text-[0.8125rem] text-[var(--c-muted)]">Floors / Class</div>
+                <div className="text-[0.8125rem] text-[var(--c-muted)]">Floors / class</div>
                 <div className="mt-1 text-xl font-semibold tabular-nums">
                   {report.feedsOk?.pluto === false
                     ? "n/a"
@@ -237,15 +242,15 @@ export default function Tool({ children }: { children?: ReactNode }) {
                 </div>
               </div>
               <div className="py-4 pr-4">
-                <div className="text-[0.8125rem] text-[var(--c-muted)]">HPD Registered</div>
-                <div className="mt-1 text-xl font-bold">{report.feedsOk?.hpd === false ? "n/a" : report.hpdRegistered ? "Yes" : "No"}</div>
+                <div className="text-[0.8125rem] text-[var(--c-muted)]">HPD registered</div>
+                <div className="mt-1 text-xl font-bold">{report.feedsOk?.hpd === false || !report.bin ? "n/a" : report.hpdRegistered ? "Yes" : "No"}</div>
               </div>
             </div>
 
             {report.ownerName && (
               <div className="flex items-center gap-2 text-xs text-[var(--c-muted)]">
                 <Building className="h-4 w-4" />
-                Recorded Owner (PLUTO): <span className="font-semibold text-[var(--c-ink)]">{nice(report.ownerName)}</span>
+                Recorded owner (PLUTO): <span className="font-semibold text-[var(--c-ink)]">{nice(report.ownerName)}</span>
               </div>
             )}
 
@@ -259,7 +264,7 @@ export default function Tool({ children }: { children?: ReactNode }) {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg nn-key px-4 py-2 text-xs font-bold text-[var(--c-surface)] hover:opacity-90"
               >
-                Request Official NY HCR Rent History
+                Request official NY HCR rent history
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </div>

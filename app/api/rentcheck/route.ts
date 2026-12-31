@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { pickAddress, NO_ADDRESS } from "@/lib/address";
+import { pickAddress, outsideNyc, NO_ADDRESS, OUTSIDE_NYC } from "@/lib/address";
 
 export const maxDuration = 30;
 
@@ -28,6 +28,10 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Enter an NYC address." }, { status: 400 });
   }
 
+  if (outsideNyc(address)) {
+    return NextResponse.json({ error: OUTSIDE_NYC }, { status: 404 });
+  }
+
   try {
     const geo = await fetchJson<{
       features?: Array<{
@@ -46,7 +50,8 @@ export async function GET(request: NextRequest) {
     }
 
     const bbl = feat.properties.addendum?.pad?.bbl;
-    const bin = feat.properties.addendum?.pad?.bin;
+    const rawBin = feat.properties.addendum?.pad?.bin;
+    const bin = /^[1-5]0{6}$/.test(rawBin ?? "") ? undefined : rawBin; // 1000000 and the like mean no known building
 
     const [plutoRes, hpdRes] = await Promise.allSettled([
       bbl
@@ -73,33 +78,33 @@ export async function GET(request: NextRequest) {
     const ownerName = pluto?.ownername || null;
 
     let status: "likely" | "check" | "unlikely" = "check";
-    let verdict = "Check Tax Abatement / DHCR History";
+    let verdict = "Check tax abatement and DHCR history";
     let explanation =
       "Could not confirm pre-1974 stabilization from PLUTO alone. Request your official rent history from NY HCR.";
 
     if (yearBuilt && unitsRes !== null) {
       const facts = `Built in ${yearBuilt} with ${unitsRes} residential unit${unitsRes === 1 ? "" : "s"}.`;
       if (unitsRes === 0) {
-        verdict = "No Apartments Listed In City Records";
+        verdict = "No apartments listed in city records";
         explanation = `City property records list no homes in this building. Check that the address is right, then ask NY HCR for your rent history.`;
       } else if (yearBuilt < 1974 && unitsRes >= 6) {
         status = "likely";
-        verdict = "Likely Rent-Stabilized (Pre-1974, 6+ Units)";
+        verdict = "Likely rent-stabilized (pre-1974, 6+ units)";
         explanation =
           yearBuilt < 1947
             ? `${facts} In a building from before February 1947 with 6 or more units, tenants who moved in after June 30, 1971 are generally rent-stabilized. Someone living there continuously since before July 1, 1971 may be rent controlled instead. An apartment or building may also have been legally deregulated, for example by a co-op or condo conversion.`
             : `${facts} Buildings with 6 or more units built from February 1947 through 1973 are generally rent-stabilized, unless an apartment or building was legally deregulated (for example by a co-op or condo conversion).`;
         if (/^(C6|C8|D0|D4|R)/.test(bldgClass || "")) {
           status = "check";
-          verdict = "Co-op Or Condo: Check The Rent History";
+          verdict = "Co-op or condo: check the rent history";
           explanation = `${facts} City records class this building as a co-op or condo. A rent-regulated tenant who lived there before a non-eviction conversion and did not buy stays regulated. Other apartments may not be. Your rent history from NY HCR settles it.`;
         }
       } else if (yearBuilt >= 1974 && unitsRes >= 3) {
-        verdict = "Built 1974 Or Later: Check For Tax Breaks";
+        verdict = "Built 1974 or later: check for tax breaks";
         explanation = `${facts} A building this new with 3 or more units can be rent-stabilized if it got special tax benefits such as 421-a or J-51, generally while they last. This check does not see tax benefits.`;
       } else {
         status = "unlikely";
-        verdict = `Probably Not: ${unitsRes} Residential Unit${unitsRes === 1 ? "" : "s"}`;
+        verdict = `Probably not: ${unitsRes} residential unit${unitsRes === 1 ? "" : "s"}`;
         explanation = `${facts} Stabilization generally needs 6 or more units, or 3 or more in a building built or heavily renovated since 1974 with special tax benefits.`;
       }
     }

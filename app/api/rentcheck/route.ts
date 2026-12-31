@@ -65,7 +65,9 @@ export async function GET(request: NextRequest) {
     const hpd = hpdRes.status === "fulfilled" ? hpdRes.value[0] : undefined;
 
     const yearBuilt = Number(pluto?.yearbuilt) || null;
-    const unitsRes = pluto?.unitsres ? Number(pluto.unitsres) : null;
+    // Only a real 0 may read as "no homes": a missing, blank or unreadable count stays unknown.
+    const units = pluto?.unitsres?.trim() ? Number(pluto.unitsres) : NaN;
+    const unitsRes = Number.isInteger(units) && units >= 0 ? units : null;
     const numFloors = pluto?.numfloors ? Number(pluto.numfloors) : null;
     const bldgClass = pluto?.bldgclass || null;
     const ownerName = pluto?.ownername || null;

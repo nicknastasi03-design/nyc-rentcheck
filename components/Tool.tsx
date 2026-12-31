@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import GetHelp from "@/components/GetHelp";
 import MotionShell from "@/components/MotionShell";
 import ToolModel, { ToolLcd } from "@/components/ToolModel";
+import { nice, niceAddress } from "@/lib/names";
 import {
   ArrowUpRight,
   Building,
@@ -106,7 +107,17 @@ export default function Tool({ children }: { children?: ReactNode }) {
 
           <ToolModel slug="rent" />
           <div className="nn-deck">
-            <ToolLcd label={report?.address} value={report && report.feedsOk?.pluto !== false ? { likely: "Likely", check: "Maybe", unlikely: "Unlikely" }[report.status] : undefined} note={report && report.feedsOk?.pluto !== false ? "to be rent-stabilized" : loading ? "Reading building records" : "Enter your address"} busy={loading} />
+            {loading ? (
+              <ToolLcd value="Checking" note="Type an address to check it" busy />
+            ) : !report ? (
+              <ToolLcd value="Which building?" note="Type an address to check it" />
+            ) : report.feedsOk?.pluto === false ? (
+              <ToolLcd label={niceAddress(report.address)} value="Not available" note="City records didn't load. Try again." />
+            ) : report.unitsRes === 0 ? (
+              <ToolLcd label={niceAddress(report.address)} value="No homes listed" note="in city records for this address" />
+            ) : (
+              <ToolLcd label={niceAddress(report.address)} value={{ likely: "Likely", check: "Maybe", unlikely: "Unlikely" }[report.status]} note={report.status === "check" ? "Could be rent-stabilized" : "to be rent-stabilized"} />
+            )}
             <div className="nn-ctl">
             <form
               onSubmit={(e) => {
@@ -194,7 +205,7 @@ export default function Tool({ children }: { children?: ReactNode }) {
                   {report.feedsOk?.pluto === false ? "Building data unavailable" : report.verdict}
                 </span>
                 <h2 className="dk-display mt-1.5 text-2xl font-semibold text-[var(--c-ink)]">
-                  {report.address}
+                  {niceAddress(report.address)}
                 </h2>
               </div>
               {report.bbl && (
@@ -234,7 +245,7 @@ export default function Tool({ children }: { children?: ReactNode }) {
             {report.ownerName && (
               <div className="flex items-center gap-2 text-xs text-[var(--c-muted)]">
                 <Building className="h-4 w-4" />
-                Recorded Owner (PLUTO): <span className="font-semibold text-[var(--c-ink)]">{report.ownerName}</span>
+                Recorded Owner (PLUTO): <span className="font-semibold text-[var(--c-ink)]">{nice(report.ownerName)}</span>
               </div>
             )}
 

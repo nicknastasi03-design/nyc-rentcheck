@@ -109,7 +109,7 @@ export default function Tool({ children }: { children?: ReactNode }) {
             ) : report.unitsRes === 0 ? (
               <ToolLcd label={niceAddress(report.address)} value="No homes listed" note="in city records for this address" />
             ) : (
-              <ToolLcd label={niceAddress(report.address)} value={{ likely: "Likely", check: "Maybe", unlikely: "Unlikely" }[report.status]} note={report.status === "check" ? "Could be rent-stabilized" : "to be rent-stabilized"} />
+              <ToolLcd label={niceAddress(report.address)} value={{ likely: "Likely", check: "Maybe", unlikely: "Unlikely" }[report.status]} note={report.status === "check" ? "Could be rent-stabilized" : "to be rent-stabilized"} share={{ slug: "rent", title: niceAddress(report.address), answer: { likely: "Likely rent-stabilized", check: "Maybe rent-stabilized", unlikely: "Unlikely to be rent-stabilized" }[report.status], notes: ["A read of city building records. Only the rent history from the state can confirm it."], q: `&address=${encodeURIComponent(report.address)}` }} />
             )}
             <div className="nn-ctl">
               <form
